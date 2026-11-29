@@ -32,7 +32,9 @@ async function fetchJson(path, headers) {
   const res = await fetch(url, { headers });
   if (!res.ok) {
     const body = await res.text().catch(() => "");
-    throw new Error(`GitHub API ${res.status} for ${url}: ${body.slice(0, 200)}`);
+    const err = new Error(`GitHub API ${res.status} for ${url}: ${body.slice(0, 200)}`);
+    err.status = res.status;
+    throw err;
   }
   return res.json();
 }
@@ -87,8 +89,10 @@ async function loadShips() {
           .filter((rel) => !rel.draft)
           .sort((a, b) => (b.published_at || b.created_at).localeCompare(a.published_at || a.created_at));
         return published.length ? { repo, release: published[0] } : null;
-      } catch {
-        return null;
+      } catch (err) {
+        // A repo without releases is fine; any other failure must abort so a degraded card is never committed.
+        if (err.status === 404) return null;
+        throw err;
       }
     }),
   );
