@@ -18,7 +18,7 @@
   </samp>
 </p>
 
-I'm a final-year CSE student and Software & Solutions Architect Intern at [D-Tech Solution Integrators](https://www.dtechindia.com) in Bharuch since Aug 2026, looking after [dtechindia.com](https://www.dtechindia.com) and [bccibharuch.in](https://bccibharuch.in) — servers, deploys, and backups.
+Final-year CSE student. Since August 2026 I've been a Software & Solutions Architect Intern at [D-Tech Solution Integrators](https://www.dtechindia.com) in Bharuch, looking after [dtechindia.com](https://www.dtechindia.com) and [bccibharuch.in](https://bccibharuch.in): servers, deploys, backups.
 
 ### <sup>(01)</sup> Shipped lately
 
@@ -36,20 +36,20 @@ Releases: [Aegis v1.0.1](https://github.com/underratedgitter/Aegis/releases/tag/
 
 ### <sup>(02)</sup> DevOps work
 
-**01 · [`terraform-aws-ecs-platform`](https://github.com/underratedgitter/terraform-aws-ecs-platform)** — `Terraform` · `AWS ECS` · `VPC` · `OIDC` · `Trivy`  
-Two-AZ VPC, ECS on EC2 capacity provider, ALB, ECR scan-on-push, CloudWatch alarms, S3 remote state with DynamoDB lock, and scoped GitHub OIDC IAM. CI runs `terraform fmt`/`validate`, `tflint`, and a non-blocking Trivy SARIF scan, plus OIDC plan-on-PR when the AWS role and state-bucket variables are configured (reference dev environment with manual apply; not deployed).
+**01 · [`terraform-aws-ecs-platform`](https://github.com/underratedgitter/terraform-aws-ecs-platform)** — `Terraform` · `AWS ECS` · `OIDC` · `Trivy`  
+ECS on EC2 behind an ALB in a two-AZ VPC, with ECR, CloudWatch alarms and S3 state locked in DynamoDB. CI runs `fmt`, `validate`, `tflint` and a non-blocking Trivy SARIF scan, and plans PRs through GitHub OIDC once the AWS role and state bucket are configured. A reference stack, applied by hand.
 
 **02 · [`Aegis`](https://github.com/underratedgitter/Aegis)** — `Python` · `FastAPI` · `Prometheus` · `Grafana` · `Loki` · `Kustomize`  
-Offline-capable SRE incident-response copilot for a demo checkout/inventory service (works without an external LLM key; optional OpenAI path). Correlates metric anomalies into incidents, investigates with telemetry and runbooks, and proposes bounded, allowlisted fixes behind human approval and dry-run verification. Ships Prometheus, Grafana, Loki, and Promtail in Compose, Kustomize overlays smoke-tested nightly on `kind` in CI, CodeQL, Dependabot, and [v1.0.1](https://github.com/underratedgitter/Aegis/releases/tag/v1.0.1) wheel/sdist + multi-arch GHCR releases.
+An SRE copilot run against a demo checkout service: it correlates anomalies into one incident, investigates with telemetry and runbooks, and proposes an allowlisted fix that a human approves. Works offline with no API key. Kustomize overlays are smoke-tested nightly on `kind`, CodeQL and Dependabot are on, and tags publish a wheel plus a multi-arch GHCR image ([v1.0.1](https://github.com/underratedgitter/Aegis/releases/tag/v1.0.1)).
 
-**03 · [`SocietyOS`](https://github.com/underratedgitter/SocietyOS)** — `Next.js` · `NestJS` · `PostgreSQL` · `Redis` · `MQTT` · `Nginx`  
-Multi-tenant housing society access and management platform (PIN/QR passes, guard console, kiosk, Expo app, signed MQTT gate commands, biometric endpoints, and edge connector). CI runs PostgreSQL/Redis/Mosquitto integration, unit, and Playwright Chromium tests, builds API/web images (`push: false`), and pins all actions to full commit SHAs; production Compose sits behind Nginx with liveness/readiness probes.
+**03 · [`SocietyOS`](https://github.com/underratedgitter/SocietyOS)** — `Next.js` · `NestJS` · `PostgreSQL` · `MQTT` · `Nginx`  
+Gate access for housing societies: PIN/QR passes, guard console, kiosk and signed MQTT gate commands. CI runs unit, MQTT integration and Playwright tests against real Postgres, Redis and Mosquitto, builds the API and web images, and pins every action to a full SHA. Production Compose sits behind Nginx with liveness and readiness probes.
 
 **04 · [`Mailroom`](https://github.com/underratedgitter/Mailroom-)** — `Node.js` · `Nodemailer` · `Docker` · `GHCR`  
-Self-hosted newsletter sender over your own SMTP mailbox or relay, with template previews, scheduled/resumable sends, suppression and bounce webhooks, and no tracking pixels. CI runs typecheck, ESLint, production `npm audit`, package smoke check, and Compose verification against `/api/ready`; a SHA-pinned workflow pushes GHCR images on `v*` tags matching `package.json` ([v2.1.0](https://github.com/underratedgitter/Mailroom-/releases/tag/v2.1.0)), with Dependabot enabled.
+Newsletters from your own mailbox, with no tracking pixels. CI typechecks, lints, audits and boots Compose until `/api/ready` answers. A SHA-pinned workflow publishes to GHCR only when the tag matches `package.json` ([v2.1.0](https://github.com/underratedgitter/Mailroom-/releases/tag/v2.1.0)).
 
 **05 · [`Drift`](https://github.com/underratedgitter/drift)** — `Rust` · `Tauri` · `BLAKE3` · `TLS`  
-Mac-to-Mac local-network file transfer app with 6-digit pairing, rustls TLS transport, BLAKE3 arrival verification, and resumption. CI validates Rust (`rustfmt`, Clippy, Cargo tests), TypeScript, and a two-engine Playwright test, builds an ad-hoc-signed universal macOS app verified across both architectures with `lipo`, and publishes the DMG to GitHub Releases on tags ([v0.3.0](https://github.com/underratedgitter/drift/releases/tag/v0.3.0)).
+Mac-to-Mac file transfer over your own network: paired devices, TLS, BLAKE3 checks on arrival and resumable transfers. CI builds a universal app, confirms both architectures with `lipo` and attaches the DMG to the GitHub Release on tags ([v0.3.0](https://github.com/underratedgitter/drift/releases/tag/v0.3.0)).
 
 ### <sup>(03)</sup> How I ship
 
@@ -61,11 +61,12 @@ Mac-to-Mac local-network file transfer app with 6-digit pairing, rustls TLS tran
   <img alt="Fig. 02 — Verification before release: CI checks, security scans, tag verification, and bounded human-approved incident remediation." src="assets/fig-ship-dark.svg" width="100%">
 </picture>
 
-- **Review infrastructure without static cloud keys.** S3 remote state with DynamoDB locking, `tflint`, non-blocking Trivy SARIF scans, and OIDC plan-on-PR when AWS role and state-bucket variables are configured ([terraform-aws-ecs-platform](https://github.com/underratedgitter/terraform-aws-ecs-platform)).
-- **Ship telemetry with the service; keep remediation gated.** Prometheus, Grafana, Loki, and Promtail ship in Compose while automated remediation remains bounded, allowlisted, and behind human approval ([Aegis](https://github.com/underratedgitter/Aegis)).
-- **Verify protocols, readiness, and binaries before a release moves.** Playwright + MQTT integration tests and CI image builds in [SocietyOS](https://github.com/underratedgitter/SocietyOS); Compose `/api/ready` checks and tag-to-`package.json` verification before GHCR publish in [Mailroom](https://github.com/underratedgitter/Mailroom-); `lipo` dual-architecture checks before publishing the macOS DMG in [Drift](https://github.com/underratedgitter/drift).
-- **Pin supply-chain edges where workflows run.** Full-SHA action pinning across [SocietyOS](https://github.com/underratedgitter/SocietyOS) CI and [Mailroom](https://github.com/underratedgitter/Mailroom-)'s image-publish workflow, CodeQL + Dependabot in [Aegis](https://github.com/underratedgitter/Aegis), and Dependabot in [Mailroom](https://github.com/underratedgitter/Mailroom-).
-- **Gate static deploys before they touch the host.** `oxlint`, TypeScript/Vite builds, and `npm audit` pass on `main` before rsyncing `dist/` over SSH to the VPS ([Portfolio](https://github.com/underratedgitter/Portfolio)).
+- **No long-lived cloud keys.** PR plans get short-lived AWS credentials through OIDC, and state is locked. <sub>[terraform-aws-ecs-platform](https://github.com/underratedgitter/terraform-aws-ecs-platform)</sub>
+- **Telemetry ships with the service.** Metrics, logs and dashboards come up with the stack, not after the first outage. <sub>[Aegis](https://github.com/underratedgitter/Aegis)</sub>
+- **Automation stays bounded.** Fixes come from an allowlist and wait for a human to approve them. <sub>[Aegis](https://github.com/underratedgitter/Aegis)</sub>
+- **Releases are gated.** An image publishes only if its tag matches the package version, and a DMG ships only after both CPU architectures are confirmed inside it. <sub>[Mailroom](https://github.com/underratedgitter/Mailroom-) · [Drift](https://github.com/underratedgitter/drift)</sub>
+- **Pinned supply chain.** Actions pinned to full commit SHAs, with Dependabot bumping the pins. <sub>[SocietyOS](https://github.com/underratedgitter/SocietyOS) · [Mailroom](https://github.com/underratedgitter/Mailroom-) (publish) · this profile</sub>
+- **Boring deploys.** Lint, build and `npm audit` on `main`, then rsync to the VPS. <sub>[Portfolio](https://github.com/underratedgitter/Portfolio)</sub>
 
 ### <sup>(04)</sup> Open source
 

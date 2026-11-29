@@ -452,9 +452,9 @@ function figShipDesktop(theme) {
   // Carefully balanced 5-column pipeline inside [20..826]
   const trackA = [
     { x: 20, w: 112, title: "PR / PUSH", sub: "main · v* tag" },
-    { x: 148, w: 152, title: "LINT · TYPE · TEST", sub: "Playwright · Cargo" },
+    { x: 148, w: 152, title: "LINT · TYPE · TEST", sub: "Playwright · /api/ready" },
     { x: 316, w: 192, title: "SCAN · OIDC PLAN", sub: "CodeQL · Trivy · tflint" },
-    { x: 524, w: 144, title: "TAG == VERSION", sub: "lipo · /api/ready" },
+    { x: 524, w: 144, title: "TAG == VERSION", sub: "package.json · lipo" },
     { x: 684, w: 142, title: "RELEASE / SHIP", sub: "GHCR · DMG · VPS" },
   ];
 
@@ -540,9 +540,9 @@ function figShipMobile(theme) {
   });
 
   const rowsA = [
-    ["01  PR / PUSH", "lint · type · Playwright · Cargo"],
+    ["01  PR / PUSH", "lint · Playwright · /api/ready"],
     ["02  SCAN · OIDC", "CodeQL · Trivy · tflint"],
-    ["03  TAG == VER", "lipo · /api/ready · GHCR · VPS"],
+    ["03  TAG == VER", "package.json · lipo · GHCR · DMG"],
   ];
   const rowsB = [
     ["04  TELEMETRY", "Prom · Loki · runbook correlation"],

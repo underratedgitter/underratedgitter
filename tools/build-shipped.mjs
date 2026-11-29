@@ -45,15 +45,29 @@ function truncate(text, maxChars) {
   return `${(lastSpace > 12 ? cut.slice(0, lastSpace) : cut).trimEnd()}…`;
 }
 
+// Repo slugs that read badly as titles.
+const DISPLAY_NAMES = { "Mailroom-": "Mailroom", drift: "Drift" };
+
+function displayName(name) {
+  return DISPLAY_NAMES[name] ?? name;
+}
+
+// Keep the headline clause of a description ("X: details" or "X. More") so the card never cuts mid-thought.
+function headline(text) {
+  const clean = String(text || "").replace(/\s+/g, " ").trim();
+  const [first] = clean.split(/(?<=\S)[:.;](?:\s|$)/);
+  return first || clean;
+}
+
 function summarizeRelease(repo, release) {
   const title = (release.name || "").trim();
   const tag = (release.tag_name || "").trim();
   // If release title is just the tag/repo name, fall back to the repository description.
   const norm = (s) => s.toLowerCase().replace(/[^a-z0-9]/g, "");
   if (!title || norm(title) === norm(tag) || norm(title) === norm(`${repo.name} ${tag}`)) {
-    return repo.description || `Release ${tag}`;
+    return headline(repo.description) || `Release ${tag}`;
   }
-  return title;
+  return headline(title);
 }
 
 async function loadShips() {
@@ -86,7 +100,7 @@ async function loadShips() {
       const iso = release.published_at || release.created_at;
       return {
         kind: "REL",
-        repo: repo.name,
+        repo: displayName(repo.name),
         what: summarizeRelease(repo, release),
         ref: release.tag_name,
         date,
@@ -95,13 +109,13 @@ async function loadShips() {
     })
     .sort((a, b) => b.iso.localeCompare(a.iso) || a.repo.localeCompare(b.repo));
 
-  const releasedSet = new Set(releases.map((r) => r.repo));
+  const releasedSet = new Set(releaseChecks.filter(Boolean).map(({ repo }) => repo.name));
   const pushes = ownRepos
     .filter((repo) => !releasedSet.has(repo.name))
     .map((repo) => ({
       kind: "PUSH",
-      repo: repo.name,
-      what: repo.description || `Updated ${repo.default_branch} branch`,
+      repo: displayName(repo.name),
+      what: headline(repo.description) || `Updated ${repo.default_branch} branch`,
       ref: repo.default_branch || "main",
       date: repo.pushed_at.slice(0, 10),
       iso: repo.pushed_at,
