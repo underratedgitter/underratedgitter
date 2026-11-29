@@ -1,102 +1,61 @@
-<div align="center">
+<a href="https://thepatelsuraj.dev">
+  <img width="100%" alt="Suraj Patel — DevOps · Cloud · SRE" src="https://capsule-render.vercel.app/api?type=waving&color=0:0d1117,60:0d1117,100:1f6feb&height=210&section=header&text=Suraj%20Patel&fontSize=62&fontColor=f0f6fc&fontAlignY=40&desc=DevOps%20%C2%B7%20Cloud%20%C2%B7%20SRE&descSize=18&descAlignY=62&animation=fadeIn">
+</a>
 
-<h1>Suraj Patel</h1>
+<p align="center">
+  <img alt="I build the pipelines that ship code, the telemetry that says it broke, and the systems that work out why." src="https://readme-typing-svg.demolab.com?font=Fira+Code&size=17&pause=1400&color=58A6FF&center=true&vCenter=true&width=560&lines=I+build+the+pipelines+that+ship+code;the+telemetry+that+says+it+broke;and+the+systems+that+work+out+why.">
+</p>
 
-<samp>DevOps · Cloud · SRE</samp>
-
-<p><i>I build the pipelines that ship code, the telemetry that says it broke,<br>and the systems that work out why.</i></p>
-
-<p><a href="https://thepatelsuraj.dev">thepatelsuraj.dev</a> · <a href="https://thepatelsuraj.dev/Suraj_Patel_Resume.pdf">Résumé</a> · <a href="https://linkedin.com/in/thepatelsuraj">LinkedIn</a> · <a href="mailto:23se02cs076@gmail.com">Email</a> · <a href="https://x.com/thepatelsuraj">X</a></p>
-
-</div>
-
-```console
-suraj@github:~$ whoami
-┌──────────────────────────────────────┐
-│ role    DevOps · Cloud · SRE         │
-│ now     Architect Intern @ D-Tech    │
-│ study   Final-year CSE               │
-│ builds  Terraform · K8s · Actions    │
-│ watch   Prometheus · Grafana · Loki  │
-│ status  open to DevOps/cloud/SRE     │
-└──────────────────────────────────────┘
-```
-
-> [!TIP]
-> **Hiring for DevOps, cloud or SRE?** I'm open to roles. Here's my [résumé](https://thepatelsuraj.dev/Suraj_Patel_Resume.pdf), or [email me](mailto:23se02cs076@gmail.com).
-
-## Now
-
-Since August 2026 I've been a Software & Solutions Architect Intern at [D-Tech Solution Integrators](https://www.dtechindia.com), where I run the servers, deploys and backups for [dtechindia.com](https://www.dtechindia.com) and [bccibharuch.in](https://bccibharuch.in).
-
-## Selected work
-
-| Project | What it proves |
-| :--- | :--- |
-| **[terraform-aws-ecs-platform](https://github.com/underratedgitter/terraform-aws-ecs-platform)**<br><sub>Terraform · AWS ECS · tflint · Trivy</sub> | ECS on EC2 behind an ALB across two AZs, with state locked in S3 and DynamoDB. Once the AWS role is configured, GitHub OIDC plans each PR, so there are no long-lived keys. Applied by hand. |
-| **[Aegis](https://github.com/underratedgitter/Aegis)**<br><sub>Python · FastAPI · Prometheus · Grafana · Loki</sub> | An SRE copilot that turns anomalies into one incident and proposes an allowlisted fix for a human to approve. Kustomize overlays are smoke-tested nightly on `kind`. |
-| **[SocietyOS](https://github.com/underratedgitter/SocietyOS)**<br><sub>Next.js · NestJS · PostgreSQL · MQTT</sub> | Gate access for housing societies. CI runs unit, MQTT integration and Playwright tests against real Postgres, Redis and Mosquitto, and every action is pinned to a full SHA. |
-| **[Mailroom](https://github.com/underratedgitter/Mailroom-)**<br><sub>Node.js · Docker · GHCR</sub> | Newsletters from your own mailbox, with no tracking pixels. It publishes to GHCR only when the tag matches `package.json`. |
-| **[Drift](https://github.com/underratedgitter/drift)**<br><sub>Rust · Tauri · BLAKE3</sub> | Mac-to-Mac file transfer over TLS that can resume. CI checks both CPU architectures with `lipo` before it ships the DMG. |
-
-### Latest releases
-
-```diff
-+ Aegis     v1.0.1  wheel · GHCR image
-+ Mailroom  v2.1.0  GHCR image
-+ Drift     v0.3.0  universal macOS DMG
-```
-
-<sub>[Aegis v1.0.1](https://github.com/underratedgitter/Aegis/releases/tag/v1.0.1) · [Mailroom v2.1.0](https://github.com/underratedgitter/Mailroom-/releases/tag/v2.1.0) · [Drift v0.3.0](https://github.com/underratedgitter/drift/releases/tag/v0.3.0)</sub>
-
-## How I ship
-
-**Delivery gate**
-
-```mermaid
-flowchart LR
-  A[PR / push] --> B[lint · typecheck · test] --> C[scan · OIDC plan] --> D{tag == version?}
-  D -->|yes| E[release]
-```
-
-**Incident loop**
-
-```mermaid
-flowchart LR
-  F[metrics + logs] --> G[correlate] --> H[runbook allowlist] --> I[human approves fix]
-```
-
-<sub>This combines the pipelines of the repos above; no single repo runs every step.</sub>
-
-- **No long-lived cloud keys.** PR plans get short-lived AWS credentials through OIDC, and Terraform state is locked.
-- **Telemetry ships with the service.** Metrics, logs and dashboards come up with the stack, not after the first outage.
-- **Automation stays bounded.** Fixes come from an allowlist and wait for a human to approve them.
-- **Releases are gated.** An image is published only if its tag matches the version, and a DMG ships only once both architectures are confirmed.
-
-## Toolkit
-
-| Area | Tools |
-| :--- | :--- |
-| Cloud & IaC | `AWS` `Terraform` |
-| Containers & CI/CD | `Docker` `Kubernetes` `Kustomize` `GitHub Actions` `GHCR` |
-| Observability | `Prometheus` `Grafana` `Loki` |
-| Systems | `Linux` `Nginx` |
-| Languages | `Python` `TypeScript` `Rust` |
-
-## Merged pull requests
-
-- [GetBindu/Bindu#255](https://github.com/GetBindu/Bindu/pull/255): Hindi setup docs
-- [GetBindu/Bindu#272](https://github.com/GetBindu/Bindu/pull/272): narrower exception handling
-- [bccibharuch/BCCI#1](https://github.com/bccibharuch/BCCI/pull/1) and [#2](https://github.com/bccibharuch/BCCI/pull/2): membership form, a Postgres backend option and security fixes
-
-<details>
-<summary><b>More projects</b></summary>
+<p align="center">
+  <a href="https://thepatelsuraj.dev"><img alt="Portfolio" src="https://img.shields.io/badge/Portfolio-161b22?style=for-the-badge&logo=googlechrome&logoColor=58a6ff"></a>
+  <a href="https://thepatelsuraj.dev/Suraj_Patel_Resume.pdf"><img alt="Résumé" src="https://img.shields.io/badge/R%C3%A9sum%C3%A9-161b22?style=for-the-badge&logo=readdotcv&logoColor=58a6ff"></a>
+  <a href="https://linkedin.com/in/thepatelsuraj"><img alt="LinkedIn" src="https://img.shields.io/badge/LinkedIn-161b22?style=for-the-badge&logo=linkedin&logoColor=58a6ff"></a>
+  <a href="mailto:23se02cs076@gmail.com"><img alt="Email" src="https://img.shields.io/badge/Email-161b22?style=for-the-badge&logo=gmail&logoColor=58a6ff"></a>
+  <a href="https://x.com/thepatelsuraj"><img alt="X" src="https://img.shields.io/badge/X-161b22?style=for-the-badge&logo=x&logoColor=58a6ff"></a>
+</p>
 
 <br>
 
-- **[RAG teaching assistant](https://github.com/underratedgitter/RAG-teaching-assistant)**: local Q&A over lecture videos, with timestamps. <sub>FFmpeg · faster-whisper · Ollama</sub>
-- **[Text-to-audio generator](https://github.com/underratedgitter/text-to-audio-generator)**: a CLI and desktop app for MP3 voiceovers. <sub>Python · edge-tts · gTTS</sub>
-- **[Event Horizon](https://underratedgitter.github.io/Event-Horizon/)** and **[Meridian Chronometer](https://underratedgitter.github.io/Meridian-Chronometer/)**: an astrodynamics sandbox and an astronomical clock, both live. <sub>Canvas 2D · GitHub Pages</sub>
-- **[Portfolio](https://github.com/underratedgitter/Portfolio)**: the source for thepatelsuraj.dev. <sub>React · TypeScript · Tailwind</sub>
+## About
 
-</details>
+I'm a final-year CSE student. I build infrastructure with Terraform on AWS, CI/CD that gates every release, and observability with Prometheus, Grafana and Loki.
+
+<table>
+  <tr>
+    <td><b>Now</b></td>
+    <td>Software & Solutions Architect Intern at <a href="https://www.dtechindia.com">D-Tech Solution Integrators</a>, Bharuch. I run the servers, deploys and backups for <a href="https://www.dtechindia.com">dtechindia.com</a> and <a href="https://bccibharuch.in">bccibharuch.in</a>.</td>
+  </tr>
+  <tr>
+    <td><b>Open to</b></td>
+    <td>DevOps, cloud and SRE roles. Here's my <a href="https://thepatelsuraj.dev/Suraj_Patel_Resume.pdf">résumé</a>.</td>
+  </tr>
+  <tr>
+    <td><b>Contributing</b></td>
+    <td>Merged pull requests in <a href="https://github.com/GetBindu/Bindu/pulls?q=is%3Apr+author%3Aunderratedgitter+is%3Amerged">GetBindu/Bindu</a> and <a href="https://github.com/bccibharuch/BCCI/pulls?q=is%3Apr+author%3Aunderratedgitter+is%3Amerged">bccibharuch/BCCI</a>.</td>
+  </tr>
+</table>
+
+## Stack
+
+<p align="center">
+  <img alt="AWS, Terraform, Docker, Kubernetes, GitHub Actions, Prometheus, Grafana, Linux, Nginx, Python, TypeScript, Rust, Next.js, NestJS, PostgreSQL, Redis" src="https://skillicons.dev/icons?i=aws,terraform,docker,kubernetes,githubactions,prometheus,grafana,linux,nginx,python,ts,rust,nextjs,nestjs,postgres,redis&perline=8&theme=dark">
+</p>
+
+## Selected work
+
+| Project | What it does |
+| :-- | :-- |
+| **[terraform-aws-ecs-platform](https://github.com/underratedgitter/terraform-aws-ecs-platform)** | ECS on EC2 behind an ALB across two AZs, with locked state and PRs planned through OIDC. |
+| **[Aegis](https://github.com/underratedgitter/Aegis)** | An SRE copilot that correlates anomalies into one incident and proposes an allowlisted fix for a human to approve. |
+| **[SocietyOS](https://github.com/underratedgitter/SocietyOS)** | Gate access for housing societies, tested in CI against real Postgres, Redis and MQTT. |
+| **[Mailroom](https://github.com/underratedgitter/Mailroom-)** | Newsletters from your own mailbox with no tracking pixels, published to GHCR. |
+| **[Drift](https://github.com/underratedgitter/drift)** | Mac-to-Mac file transfer over TLS, with resumable transfers and a universal DMG. |
+
+## Activity
+
+<p align="center">
+  <img height="165" alt="GitHub stats for underratedgitter: commits, pull requests, repositories contributed to" src="https://github-readme-stats.vercel.app/api?username=underratedgitter&show_icons=true&hide=stars,issues&hide_rank=true&include_all_commits=true&hide_border=true&bg_color=0d1117&title_color=58a6ff&text_color=c9d1d9&icon_color=58a6ff&card_width=360">
+  <img height="165" alt="Most used languages for underratedgitter" src="https://github-readme-stats.vercel.app/api/top-langs?username=underratedgitter&layout=compact&hide_border=true&bg_color=0d1117&title_color=58a6ff&text_color=c9d1d9&card_width=300">
+</p>
+
+<img width="100%" alt="" src="https://capsule-render.vercel.app/api?type=waving&color=0:1f6feb,40:0d1117,100:0d1117&height=100&section=footer">
