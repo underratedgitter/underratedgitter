@@ -12,14 +12,14 @@
 
 ```console
 suraj@github:~$ whoami
-┌─────────────────────────────────────────────┐
-│ role     DevOps · Cloud · SRE               │
-│ now      Architect Intern @ D-Tech, Bharuch │
-│ study    Final-year CSE                     │
-│ builds   Terraform · Kubernetes · Actions   │
-│ watches  Prometheus · Grafana · Loki        │
-│ status   open to DevOps / cloud / SRE roles │
-└─────────────────────────────────────────────┘
+┌──────────────────────────────────────┐
+│ role    DevOps · Cloud · SRE         │
+│ now     Architect Intern @ D-Tech    │
+│ study   Final-year CSE               │
+│ builds  Terraform · K8s · Actions    │
+│ watch   Prometheus · Grafana · Loki  │
+│ status  open to DevOps/cloud/SRE     │
+└──────────────────────────────────────┘
 ```
 
 > [!TIP]
@@ -42,9 +42,9 @@ Since August 2026 I've been a Software & Solutions Architect Intern at [D-Tech S
 ### Latest releases
 
 ```diff
-+ Aegis     v1.0.1   wheel + sdist + multi-arch GHCR image
-+ Mailroom  v2.1.0   GHCR image, gated on tag == package.json
-+ Drift     v0.3.0   universal macOS DMG, both archs verified
++ Aegis     v1.0.1  wheel · GHCR image
++ Mailroom  v2.1.0  GHCR image
++ Drift     v0.3.0  universal macOS DMG
 ```
 
 <sub>[Aegis v1.0.1](https://github.com/underratedgitter/Aegis/releases/tag/v1.0.1) · [Mailroom v2.1.0](https://github.com/underratedgitter/Mailroom-/releases/tag/v2.1.0) · [Drift v0.3.0](https://github.com/underratedgitter/drift/releases/tag/v0.3.0)</sub>
