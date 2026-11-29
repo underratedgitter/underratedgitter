@@ -494,7 +494,7 @@ function figShipDesktop(theme) {
 ${hline(t, 40, 0, W)}
 
 <!-- Track A: Delivery Pipeline -->
-<text class="mono dim" x="20" y="64" font-size="11">DELIVERY GATE  ·  TERRAFORM / SOCIETYOS / MAILROOM / DRIFT / PORTFOLIO</text>
+<text class="mono dim" x="20" y="64" font-size="11">DELIVERY GATE  ·  COMPOSITE ACROSS MY PUBLIC REPOS</text>
 ${trackA.map((b) => box(b, 76, 54)).join("")}
 ${trackA
   .slice(0, -1)

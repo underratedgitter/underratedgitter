@@ -20,6 +20,7 @@ concurrency:
 jobs:
   refresh:
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     steps:
       - name: Check out repository
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -47,7 +48,8 @@ jobs:
           git add assets/*.svg
           if ! git diff --cached --quiet; then
             git commit -m "chore(profile): refresh shipped card"
-            git push
+            git pull --rebase origin main
+            git push origin HEAD:main
           else
             echo "No asset changes detected."
           fi
