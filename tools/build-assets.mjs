@@ -567,7 +567,7 @@ function figShipMobile(theme) {
 <text class="mono dim" x="344" y="25" font-size="13" text-anchor="end">HOW IT SHIPS</text>
 ${hline(t, 40, 0, W)}
 
-<text class="mono dim" x="16" y="64" font-size="13">DELIVERY GATE</text>
+<text class="mono dim" x="16" y="64" font-size="13">DELIVERY GATE · COMPOSITE</text>
 ${rowsA
   .map(([k, v], i) => {
     const y = 74 + i * 54;

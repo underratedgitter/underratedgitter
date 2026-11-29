@@ -1,7 +1,7 @@
 <a href="https://thepatelsuraj.dev">
   <picture>
-    <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="assets/hero-mobile-dark.svg">
-    <source media="(max-width: 600px) and (prefers-color-scheme: light)" srcset="assets/hero-mobile-light.svg">
+    <source media="(max-width: 900px) and (prefers-color-scheme: dark)" srcset="assets/hero-mobile-dark.svg">
+    <source media="(max-width: 900px) and (prefers-color-scheme: light)" srcset="assets/hero-mobile-light.svg">
     <source media="(prefers-color-scheme: dark)" srcset="assets/hero-dark.svg">
     <source media="(prefers-color-scheme: light)" srcset="assets/hero-light.svg">
     <img alt="Suraj Patel — DevOps, Cloud, SRE. Open to DevOps / cloud / SRE roles. I build the pipelines that ship code, the telemetry that says it broke, and the systems that work out why." src="assets/hero-dark.svg" width="100%">
@@ -23,8 +23,8 @@ Final-year CSE student. Since August 2026 I've been a Software & Solutions Archi
 ### <sup>(01)</sup> Shipped lately
 
 <picture>
-  <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="assets/shipped-mobile-dark.svg">
-  <source media="(max-width: 600px) and (prefers-color-scheme: light)" srcset="assets/shipped-mobile-light.svg">
+  <source media="(max-width: 900px) and (prefers-color-scheme: dark)" srcset="assets/shipped-mobile-dark.svg">
+  <source media="(max-width: 900px) and (prefers-color-scheme: light)" srcset="assets/shipped-mobile-light.svg">
   <source media="(prefers-color-scheme: dark)" srcset="assets/shipped-dark.svg">
   <source media="(prefers-color-scheme: light)" srcset="assets/shipped-light.svg">
   <img alt="Shipped lately log of recent releases and pushes across public non-fork repositories." src="assets/shipped-dark.svg" width="100%">
@@ -54,8 +54,8 @@ Mac-to-Mac file transfer over your own network: paired devices, TLS, BLAKE3 chec
 ### <sup>(03)</sup> How I ship
 
 <picture>
-  <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="assets/fig-ship-mobile-dark.svg">
-  <source media="(max-width: 600px) and (prefers-color-scheme: light)" srcset="assets/fig-ship-mobile-light.svg">
+  <source media="(max-width: 900px) and (prefers-color-scheme: dark)" srcset="assets/fig-ship-mobile-dark.svg">
+  <source media="(max-width: 900px) and (prefers-color-scheme: light)" srcset="assets/fig-ship-mobile-light.svg">
   <source media="(prefers-color-scheme: dark)" srcset="assets/fig-ship-dark.svg">
   <source media="(prefers-color-scheme: light)" srcset="assets/fig-ship-light.svg">
   <img alt="Fig. 02 — Verification before release: CI checks, security scans, tag verification, and bounded human-approved incident remediation." src="assets/fig-ship-dark.svg" width="100%">
@@ -65,13 +65,14 @@ Mac-to-Mac file transfer over your own network: paired devices, TLS, BLAKE3 chec
 - **Telemetry ships with the service.** Metrics, logs and dashboards come up with the stack, not after the first outage. <sub>[Aegis](https://github.com/underratedgitter/Aegis)</sub>
 - **Automation stays bounded.** Fixes come from an allowlist and wait for a human to approve them. <sub>[Aegis](https://github.com/underratedgitter/Aegis)</sub>
 - **Releases are gated.** An image publishes only if its tag matches the package version, and a DMG ships only after both CPU architectures are confirmed inside it. <sub>[Mailroom](https://github.com/underratedgitter/Mailroom-) · [Drift](https://github.com/underratedgitter/drift)</sub>
-- **Pinned supply chain.** Actions pinned to full commit SHAs, with Dependabot bumping the pins. <sub>[SocietyOS](https://github.com/underratedgitter/SocietyOS) · [Mailroom](https://github.com/underratedgitter/Mailroom-) (publish) · this profile</sub>
+- **Pinned supply chain.** Actions pinned to full commit SHAs, and Dependabot where it's set up to bump them. <sub>Pins: [SocietyOS](https://github.com/underratedgitter/SocietyOS) · [Mailroom](https://github.com/underratedgitter/Mailroom-) publish · this profile. Dependabot: [Mailroom](https://github.com/underratedgitter/Mailroom-) · [Aegis](https://github.com/underratedgitter/Aegis) · this profile</sub>
 - **Boring deploys.** Lint, build and `npm audit` on `main`, then rsync to the VPS. <sub>[Portfolio](https://github.com/underratedgitter/Portfolio)</sub>
 
-### <sup>(04)</sup> Open source
+### <sup>(04)</sup> Merged pull requests
 
 - [`GetBindu/Bindu#255`](https://github.com/GetBindu/Bindu/pull/255) — Hindi setup documentation
 - [`GetBindu/Bindu#272`](https://github.com/GetBindu/Bindu/pull/272) — Narrowed broad exception handling to specific error types
+- [`bccibharuch/BCCI#1`](https://github.com/bccibharuch/BCCI/pull/1) · [`#2`](https://github.com/bccibharuch/BCCI/pull/2) — BCCI Bharuch site: membership form and Postgres backend option, then security, renewal and event fixes and a self-hosted QR library
 
 <details>
 <summary><b>Also built</b> — local RAG, TTS, browser instruments, and portfolio source</summary>
