@@ -1,0 +1,14 @@
+{
+  "name": "underratedgitter-profile",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build:assets": "node tools/build-assets.mjs",
+    "build:shipped": "node tools/build-shipped.mjs",
+    "build": "node tools/build-assets.mjs && node tools/build-shipped.mjs"
+  },
+  "devDependencies": {
+    "opentype.js": "2.0.0",
+    "wawoff2": "2.0.1"
+  }
+}
