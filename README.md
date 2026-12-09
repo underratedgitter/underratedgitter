@@ -42,17 +42,19 @@ I'm a final-year CSE student. I build infrastructure with Terraform on AWS, CI/C
 </p>
 
 <p align="center">
-  <img alt="Learning: Okta" src="https://img.shields.io/badge/LEARNING-Okta-1f6feb?style=for-the-badge&labelColor=161b22&color=1f6feb">
-  <img alt="Learning: Saviynt" src="https://img.shields.io/badge/LEARNING-Saviynt-1f6feb?style=for-the-badge&labelColor=161b22&color=1f6feb">
-  <img alt="Learning: PingOne" src="https://img.shields.io/badge/LEARNING-PingOne-1f6feb?style=for-the-badge&labelColor=161b22&color=1f6feb">
-  <img alt="Learning: Microsoft Entra ID" src="https://img.shields.io/badge/LEARNING-Microsoft%20Entra%20ID-1f6feb?style=for-the-badge&labelColor=161b22&color=1f6feb">
+  <sub><b>LEARNING · IDENTITY &amp; ACCESS</b></sub><br>
+  <img alt="Okta" src="https://img.shields.io/badge/Okta-21262d?style=flat-square&logo=okta&logoColor=white">
+  <img alt="Saviynt" src="https://img.shields.io/badge/Saviynt-21262d?style=flat-square&logo=data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAMAAACdt4HsAAAAPFBMVEVHcEwA1wAAsgAA8wAA%2FwAAAAAAigAAAAAAAAAAAAAADwAAqwAATAAANQAAZAAA7QAAnAAAvwAAJgAA4QCKOur4AAAACnRSTlMA%2F%2F%2F%2F%2F%2F%2F%2Fp0Ds%2B8WY9wAAAcRJREFUWIXVl9m2gyAMRR0AFZyo%2F%2F%2BvF7W3mgkqPDWPrsXGJCcJqaqq6rtBZ9jQ9dVhXc7p07rC8wehLzmvdV%2F2A%2FsvZMXvsqEqO6%2F1DwDGIsDkVLvafIBZVLDaZAJmr97WzjmARl22uKeAaVXIViGaAmBsMUC1r2cumI0gai4UkSDWhKDq6QlATxTRGqyKuJBmisCqAICJis4tFAHyAQANo7mRJhSkAwIYHwPC3497lE0EYJVvzUcVnmSSAHjNnargyooBqJYq375CPtiC4ADBmKsaviQFgKpRrKbgg6E6lAFQ%2BaEz8TqMAW5%2BXGqiYYwB3jcaUNo4FADgFbbNjPjj4qwIsET59cj0BS8CsPIPF6zB3amJAILHnwq%2BOql5Avjc6G5Zh30hAThv3JBo7t0pDdBzQ7%2BZBwC3S1nuTinA6fAmd6c44DYRGeUfOYoCgJo9bS17jmTA66uJaEBjAYCRjgFmLluQYeSCSU8SZDgGVPnsRJQB7ERkVSEC2InIqUIGhHQw74uHLxSaUCEQ8ngH3QlPxG8Aeo5MxK8A%2F6pYch%2Ba%2BlSFi6kg%2FdhOvbV%2FYV9IAoqXruK1r3jxLF59y5fvwvX%2FD5LvUVROXbEdAAAAAElFTkSuQmCC&logoColor=white">
+  <img alt="PingOne" src="https://img.shields.io/badge/PingOne-21262d?style=flat-square&logo=data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAMAAACdt4HsAAAAaVBMVEXSDg%2F%2F%2F%2F%2FRAADQAAD%2B%2BPjfbW7tsbHSCQrrqqvxxMTYRUbMAADhd3j87Oz44eHzycnqo6P32dnjg4PWNTXwvr7bVlbvubnmkZHifX355ubUJCXUHB3om5v98vLVLzDYQEDaT0%2FeZGT00NDw%2FzBDAAAC8UlEQVRYhe2W2XKrMAyGbYngsIV9MWvI%2Bz%2FkkURoCaWZpr06M9FMbMD4i%2FxLllHqbW9729ve9h%2BY%2Bdt0gBZfQhhcDXge%2BFanLzkB6UXsVmUASuFFa%2B3iCw6Ao1dzQlTAF%2BkvAVpn%2BEsPiqJIhdDCZJ0bvKDBAmANMwb0AKgQZIAVAbleXiSZmSwDewAPBOz8DaEr6yvQ1NMJMM%2F6eUEAlHWf%2BUTp4gwPAViwfMGZWpoaa32BmJ2yLQ%2FWi1ROSkt1jDkEeAJwFwC549zlpZhgpbdWwwHAYMRq4h2wndHBzJ2X3LQIHn5dAovY82i4AnglOmm7gTpfnOvpHVdCfSCitZbf1BFuATUa1oIAHOORsuwqOh%2BEcbUrbAEhLMIsgAmULCX9HmB9kusQwA9jwO4gTe%2BZ6HlVIhE%2FBEAufyCr5KUcZ%2BKizTEAysu64eYHCbd5sNg3AOBEGuyt73bzfwhQ7P0ZA8T9%2FB8CQva%2BSnraDft69zPA%2FBnptIVfACSf1mA%2FVgsjNWwDqBYAcxoCxAsAu%2FIUZjVvWJ09ugB9kpw%2FmXBKksRH6agsQEP9iOfzuaFyAljLhntcA6cATfwgcEaAdKyX3OZrAooYe0Atx0H98FA2PNbt4hlOvM8ElUo4HzUYwFCZixS1XPEU3ZoBqcFoFG2MQhba8YpY9s20284Rra00VkE352AmLEfMh7HLWxWV7UT%2Fn6ttGGmTqz1AWa8YoLVnO6MTx06e6GKMw8zxynSGfKBgfOwFe9qdGQRAN0GMoMiCaxoMY0BnnA3QC4MLyeBiE7PGODV10jf%2Bl1xmwKUEbj23GAJLKZDRHQHwMkI3BHF4r%2Btiam%2BfAHua%2FJw82QBaQ7%2Boe3rcM6CokWJBLdXABWAFYDuA3r2pZnxC4Cn5UKVO2w5V0QcEqDIkqeMQU3ekMpr59fXZYWt8A2puJ6oUpxLpzuQtXBtux2w0qEfInx%2FWyOswuB6n1FMyAbf0GGaq4n%2F5aMLqr99cr31w%2FW%2F2D6wZKbwImdgyAAAAAElFTkSuQmCC&logoColor=white">
+  <img alt="Microsoft Entra ID" src="https://img.shields.io/badge/Microsoft%20Entra%20ID-21262d?style=flat-square&logo=data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAMAAACdt4HsAAAAG1BMVEVHcEz%2FuQB%2FugAApO%2FyUCLyUCIApO9%2FugD%2FuQAiNQNqAAAABXRSTlMAf4CAgMY5tpAAAABASURBVFiF7cy5DQAhAMRAH3%2F%2FFcM1sBESiaeAoUcNyowwMDAwMDAwuBy0jDNEvFcz%2BDJG9AcrMjAwMDAwMLgcbA4XXcky94g6AAAAAElFTkSuQmCC&logoColor=white">
 </p>
 
 <p align="center">
-  <img alt="Learning AI inference: vLLM" src="https://img.shields.io/badge/AI%20INFERENCE-vLLM-1f6feb?style=for-the-badge&labelColor=161b22&color=1f6feb">
-  <img alt="Learning AI inference: Ollama" src="https://img.shields.io/badge/AI%20INFERENCE-Ollama-1f6feb?style=for-the-badge&labelColor=161b22&color=1f6feb">
-  <img alt="Learning AI inference: KServe" src="https://img.shields.io/badge/AI%20INFERENCE-KServe-1f6feb?style=for-the-badge&labelColor=161b22&color=1f6feb">
-  <img alt="Learning AI inference: NVIDIA Triton" src="https://img.shields.io/badge/AI%20INFERENCE-NVIDIA%20Triton-1f6feb?style=for-the-badge&labelColor=161b22&color=1f6feb">
+  <sub><b>LEARNING · AI INFERENCE</b></sub><br>
+  <img alt="vLLM" src="https://img.shields.io/badge/vLLM-21262d?style=flat-square&logo=vllm&logoColor=white">
+  <img alt="Ollama" src="https://img.shields.io/badge/Ollama-21262d?style=flat-square&logo=ollama&logoColor=white">
+  <img alt="KServe" src="https://img.shields.io/badge/KServe-21262d?style=flat-square&logo=kubernetes&logoColor=white">
+  <img alt="NVIDIA Triton" src="https://img.shields.io/badge/NVIDIA%20Triton-21262d?style=flat-square&logo=nvidia&logoColor=white">
 </p>
 
 ## Selected work
