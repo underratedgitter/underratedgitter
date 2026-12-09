@@ -41,6 +41,20 @@ I'm a final-year CSE student. I build infrastructure with Terraform on AWS, CI/C
   <img alt="AWS, Terraform, Docker, Kubernetes, GitHub Actions, Prometheus, Grafana, Linux, Nginx, Python, TypeScript, Rust, Next.js, NestJS, PostgreSQL, Redis" src="https://skillicons.dev/icons?i=aws,terraform,docker,kubernetes,githubactions,prometheus,grafana,linux,nginx,python,ts,rust,nextjs,nestjs,postgres,redis&perline=8&theme=dark">
 </p>
 
+<p align="center">
+  <img alt="Learning: Okta" src="https://img.shields.io/badge/LEARNING-Okta-1f6feb?style=for-the-badge&labelColor=161b22&color=1f6feb">
+  <img alt="Learning: Saviynt" src="https://img.shields.io/badge/LEARNING-Saviynt-1f6feb?style=for-the-badge&labelColor=161b22&color=1f6feb">
+  <img alt="Learning: PingOne" src="https://img.shields.io/badge/LEARNING-PingOne-1f6feb?style=for-the-badge&labelColor=161b22&color=1f6feb">
+  <img alt="Learning: Microsoft Entra ID" src="https://img.shields.io/badge/LEARNING-Microsoft%20Entra%20ID-1f6feb?style=for-the-badge&labelColor=161b22&color=1f6feb">
+</p>
+
+<p align="center">
+  <img alt="Learning AI inference: vLLM" src="https://img.shields.io/badge/AI%20INFERENCE-vLLM-1f6feb?style=for-the-badge&labelColor=161b22&color=1f6feb">
+  <img alt="Learning AI inference: Ollama" src="https://img.shields.io/badge/AI%20INFERENCE-Ollama-1f6feb?style=for-the-badge&labelColor=161b22&color=1f6feb">
+  <img alt="Learning AI inference: KServe" src="https://img.shields.io/badge/AI%20INFERENCE-KServe-1f6feb?style=for-the-badge&labelColor=161b22&color=1f6feb">
+  <img alt="Learning AI inference: NVIDIA Triton" src="https://img.shields.io/badge/AI%20INFERENCE-NVIDIA%20Triton-1f6feb?style=for-the-badge&labelColor=161b22&color=1f6feb">
+</p>
+
 ## Selected work
 
 | Project | What it does |
@@ -50,12 +64,5 @@ I'm a final-year CSE student. I build infrastructure with Terraform on AWS, CI/C
 | **[SocietyOS](https://github.com/underratedgitter/SocietyOS)** | Gate access for housing societies, tested in CI against real Postgres, Redis and MQTT. |
 | **[Mailroom](https://github.com/underratedgitter/Mailroom-)** | Newsletters from your own mailbox with no tracking pixels, published to GHCR. |
 | **[Drift](https://github.com/underratedgitter/drift)** | Mac-to-Mac file transfer over TLS, with resumable transfers and a universal DMG. |
-
-## Activity
-
-<p align="center">
-  <img height="165" alt="GitHub stats for underratedgitter: commits, pull requests, repositories contributed to" src="https://github-readme-stats.vercel.app/api?username=underratedgitter&show_icons=true&hide=stars,issues&hide_rank=true&include_all_commits=true&hide_border=true&bg_color=0d1117&title_color=58a6ff&text_color=c9d1d9&icon_color=58a6ff&card_width=360">
-  <img height="165" alt="Most used languages for underratedgitter" src="https://github-readme-stats.vercel.app/api/top-langs?username=underratedgitter&layout=compact&hide_border=true&bg_color=0d1117&title_color=58a6ff&text_color=c9d1d9&card_width=300">
-</p>
 
 <img width="100%" alt="" src="https://capsule-render.vercel.app/api?type=waving&color=0:1f6feb,40:0d1117,100:0d1117&height=100&section=footer">
