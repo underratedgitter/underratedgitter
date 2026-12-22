@@ -14,7 +14,7 @@
 
 ## About
 
-Final-year CSE student in Bharuch, India, open to **DevOps, cloud and SRE roles**. I run the servers, deploys and backups for [D-Tech](https://www.dtechindia.com) and [BCCI Bharuch](https://bccibharuch.in) as an intern at D-Tech Solution Integrators, and build the tooling I would want on call: Terraform on AWS, CI that gates every release, and Prometheus, Grafana and Loki.
+Final-year CSE student in Bharuch, India, and **IAM Intern at North Star Identity**. Open to **DevOps, cloud and SRE roles**. Previously, as an intern at D-Tech Solution Integrators, I ran the servers, deploys and backups for [D-Tech](https://www.dtechindia.com) and [BCCI Bharuch](https://bccibharuch.in). I build the tooling I would want on call: Terraform on AWS, CI that gates every release, and Prometheus, Grafana and Loki.
 
 Stack: AWS, Terraform, Docker, Kubernetes, GitHub Actions, Linux, Nginx, Python, TypeScript, Rust, PostgreSQL, Redis. Learning: identity and access (Okta, Saviynt, PingOne, Entra ID) and AI inference (vLLM, Ollama, KServe, Triton).
 
