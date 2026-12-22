@@ -1,0 +1,86 @@
+"""Rewrite the "Latest releases" section of README.md from each repository's newest GitHub release.
+
+Standard library only. Set GITHUB_TOKEN to avoid the unauthenticated rate limit.
+"""
+
+from __future__ import annotations
+
+import json
+import os
+import re
+import sys
+import urllib.error
+import urllib.request
+from collections.abc import Callable
+from datetime import datetime
+from pathlib import Path
+
+REPOS = [
+    ("Aegis", "underratedgitter/Aegis"),
+    ("Mailroom", "underratedgitter/Mailroom-"),
+    ("Drift", "underratedgitter/drift"),
+    ("SocietyOS", "underratedgitter/SocietyOS"),
+    ("terraform-aws-ecs-platform", "underratedgitter/terraform-aws-ecs-platform"),
+]
+START, END = "<!-- RELEASES:START -->", "<!-- RELEASES:END -->"
+
+Release = dict[str, str]
+Fetch = Callable[[str], Release | None]
+
+
+def fetch_latest(repo: str, token: str | None = None) -> Release | None:
+    """The repo's latest published release, or None if it has none (HTTP 404)."""
+    request = urllib.request.Request(
+        f"https://api.github.com/repos/{repo}/releases/latest",
+        headers={"Accept": "application/vnd.github+json", "User-Agent": "profile-readme-updater"},
+    )
+    if token:
+        request.add_header("Authorization", f"Bearer {token}")
+    try:
+        with urllib.request.urlopen(request, timeout=20) as response:
+            data = json.load(response)
+    except urllib.error.HTTPError as error:
+        if error.code == 404:
+            return None
+        raise
+    return {"tag": data["tag_name"], "url": data["html_url"], "date": data["published_at"]}
+
+
+def render(releases: list[tuple[str, Release]]) -> str:
+    if not releases:
+        return "No releases published yet."
+    lines = []
+    for name, release in releases:
+        day = datetime.fromisoformat(release["date"].replace("Z", "+00:00")).strftime("%-d %b %Y")
+        lines.append(f"- **{name}** [{release['tag']}]({release['url']}) · {day}")
+    return "\n".join(lines)
+
+
+def replace_section(readme: str, body: str) -> str:
+    pattern = re.compile(re.escape(START) + r".*?" + re.escape(END), re.DOTALL)
+    if len(pattern.findall(readme)) != 1:
+        raise ValueError(f"README must contain exactly one {START} … {END} block")
+    return pattern.sub(lambda _: f"{START}\n{body}\n{END}", readme)
+
+
+def update(readme: str, fetch: Fetch, repos: list[tuple[str, str]] = REPOS) -> str:
+    releases = [(name, release) for name, repo in repos if (release := fetch(repo)) is not None]
+    # Newest first, so the list reads as an activity feed.
+    releases.sort(key=lambda item: item[1]["date"], reverse=True)
+    return replace_section(readme, render(releases))
+
+
+def main(path: Path = Path("README.md"), fetch: Fetch | None = None) -> int:
+    token = os.environ.get("GITHUB_TOKEN")
+    current = path.read_text(encoding="utf-8")
+    updated = update(current, fetch or (lambda repo: fetch_latest(repo, token)))
+    if updated != current:
+        path.write_text(updated, encoding="utf-8")
+        print("README.md updated")
+    else:
+        print("README.md already up to date")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
