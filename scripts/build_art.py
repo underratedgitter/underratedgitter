@@ -12,6 +12,7 @@ from __future__ import annotations
 import random
 import urllib.request
 from io import BytesIO
+from itertools import pairwise
 from pathlib import Path
 
 import uharfbuzz as hb
@@ -77,7 +78,7 @@ def poly(points: list[Point], fill: str, extra: str = "") -> str:
 def hill(points: list[Point], base: float, fill: str) -> str:
     """A rolling ridge: quadratic curves through the midpoints of points."""
     d = f"M{points[0][0]:g} {base:g}L{points[0][0]:g} {points[0][1]:g}"
-    for (x, y), (nx, ny) in zip(points[1:-1], points[2:]):
+    for (x, y), (nx, ny) in pairwise(points[1:]):
         d += f"Q{x:g} {y:g} {(x + nx) / 2:g} {(y + ny) / 2:g}"
     return f'<path d="{d}L{points[-1][0]:g} {points[-1][1]:g}V{base:g}Z" fill="{fill}"/>'
 
@@ -243,7 +244,7 @@ def society() -> list[str]:
         for wy in range(y + 8, 104, 14):
             out += [rect(wx, wy, 7, 8, AMBER if rng.random() < 0.55 else "#17394F", 1) for wx in range(x + 8, x + w - 10, 13)]
     out += [rect(0, 118, 400, 12, INK), rect(312, 84, 14, 36, CREAM, 2), circle(319, 92, 3.5, GREEN)]
-    out += [f'<g transform="rotate(24 319 100)">', rect(196, 96, 126, 7, CREAM, 3)]
+    out += ['<g transform="rotate(24 319 100)">', rect(196, 96, 126, 7, CREAM, 3)]
     out += [rect(204 + n * 24, 96, 12, 7, CORAL) for n in range(5)]
     return out + ["</g>"]
 
