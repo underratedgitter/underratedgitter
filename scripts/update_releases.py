@@ -18,9 +18,7 @@ from pathlib import Path
 REPOS = [
     ("Aegis", "underratedgitter/Aegis"),
     ("Mailroom", "underratedgitter/Mailroom-"),
-    ("Drift", "underratedgitter/drift"),
     ("SocietyOS", "underratedgitter/SocietyOS"),
-    ("terraform-aws-ecs-platform", "underratedgitter/terraform-aws-ecs-platform"),
 ]
 START, END = "<!-- RELEASES:START -->", "<!-- RELEASES:END -->"
 
