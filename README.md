@@ -27,8 +27,10 @@ I write Python, TypeScript and Rust, and work with PostgreSQL and Redis.
 <a href="https://github.com/underratedgitter/Aegis"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/work-aegis-dark.svg"><img src="assets/work-aegis.svg" width="410" alt="Aegis: an SRE copilot that folds a burst of alerts into one incident and proposes a fix. Nothing runs until a named person approves it."></picture></a>
 <a href="https://github.com/underratedgitter/Mailroom-"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/work-mailroom-dark.svg"><img src="assets/work-mailroom.svg" width="410" alt="Mailroom: newsletters from your own mailbox over your own SMTP. Interrupted sends resume where they stopped, with no tracking pixels."></picture></a>
 <a href="https://bccibharuch.in"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/work-bcci-dark.svg"><img src="assets/work-bcci.svg" width="410" alt="BCCI membership portal (private repo): OTP sign-in, approvals, renewals, QR credentials and event tickets. Built at D-Tech."></picture></a>
-<picture><source media="(prefers-color-scheme: dark)" srcset="assets/work-societyos-dark.svg"><img src="assets/work-societyos.svg" width="410" alt="SocietyOS (private repo): gate access for housing societies. Every pass is verified on the server, spent once and written to an append-only log."></picture>
+<a href="#societyos-notes"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/work-societyos-dark.svg"><img src="assets/work-societyos.svg" width="410" alt="SocietyOS (private repo): gate access for housing societies. Every pass is verified on the server, spent once and written to an append-only log."></picture></a>
 </p>
+
+Aegis is source-available: free to evaluate, with a commercial licence for production. Mailroom is open source under the MIT licence.
 
 Two of these repos are private, so here is how they run.
 
@@ -42,7 +44,7 @@ Two of these repos are private, so here is how they run.
 
 </details>
 
-<details>
+<details id="societyos-notes">
 <summary><b>SocietyOS</b>: operational notes</summary>
 
 - **Passes:** each PIN or QR is HMAC-hashed at rest and shown once. A single conditional `UPDATE` spends it, so two scans at the same moment cannot both get in.
@@ -52,10 +54,15 @@ Two of these repos are private, so here is how they run.
 
 </details>
 
+### More public work
+
+- [terraform-aws-ecs-platform](https://github.com/underratedgitter/terraform-aws-ecs-platform): Terraform for a containerised service on AWS. CI tests every module against a mocked AWS provider, with no credentials.
+- [secure-pipeline-lab](https://github.com/underratedgitter/secure-pipeline-lab): a Flask app with three planted security flaws. Its policy gate blocked [this pull request](https://github.com/underratedgitter/secure-pipeline-lab/pull/3) until all three were fixed.
+
 ## Proof
 
 <p>
-  <picture><source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="assets/tests-mobile-dark.svg"><source media="(max-width: 600px)" srcset="assets/tests-mobile.svg"><source media="(prefers-color-scheme: dark)" srcset="assets/tests-dark.svg"><img src="assets/tests.svg" width="100%" alt="Automated tests gating CI, as of 23 Dec 2026: Aegis 1,362, BCCI portal 675+, Mailroom 367."></picture>
+  <picture><source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="assets/tests-mobile-dark.svg"><source media="(max-width: 600px)" srcset="assets/tests-mobile.svg"><source media="(prefers-color-scheme: dark)" srcset="assets/tests-dark.svg"><img src="assets/tests.svg" width="100%" alt="Automated tests gating CI, as of 23 Dec 2026: Aegis 2,018, BCCI portal 675+, Mailroom 374."></picture>
 </p>
 
 Merged upstream in [Bindu](https://github.com/GetBindu/Bindu):
