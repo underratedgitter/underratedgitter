@@ -1,5 +1,5 @@
 <p>
-  <a href="https://thepatelsuraj.dev"><picture><source media="(max-width: 600px)" srcset="assets/hero-mobile.webp"><img src="assets/hero.webp" width="100%" alt="Suraj Patel. DevOps, cloud and site reliability. I like my deploys gated, backed up and boring."></picture></a>
+  <a href="https://thepatelsuraj.dev"><picture><source media="(max-width: 600px)" srcset="assets/hero-mobile.svg"><img src="assets/hero.svg" width="100%" alt="Suraj Patel. DevOps, cloud and site reliability. I like my deploys gated, backed up and boring."></picture></a>
 </p>
 
 <p>
@@ -16,10 +16,10 @@ Before that, as an intern at D-Tech Solution Integrators, I ran the servers, dep
 ## Selected work
 
 <p>
-<a href="https://github.com/underratedgitter/Aegis"><img src="assets/work-aegis.webp" width="410" alt="Aegis: an SRE copilot that turns many alerts into one incident and proposes a fix for a human to approve."></a>
-<a href="https://github.com/underratedgitter/Mailroom-"><img src="assets/work-mailroom.webp" width="410" alt="Mailroom: newsletters from your own mailbox over your own SMTP, with no tracking pixels."></a>
-<a href="https://bccibharuch.in"><img src="assets/work-bcci.webp" width="410" alt="BCCI membership portal (private repo): OTP sign-in, approvals, QR credentials and event ticketing. Built during my D-Tech internship."></a>
-<img src="assets/work-societyos.webp" width="410" alt="SocietyOS (private repo): gate access for housing societies, with PIN/QR passes, guard console and signed MQTT gate commands.">
+<a href="https://github.com/underratedgitter/Aegis"><img src="assets/work-aegis.svg" width="410" alt="Aegis: an SRE copilot that turns many alerts into one incident and proposes a fix for a human to approve."></a>
+<a href="https://github.com/underratedgitter/Mailroom-"><img src="assets/work-mailroom.svg" width="410" alt="Mailroom: newsletters from your own mailbox over your own SMTP, with no tracking pixels."></a>
+<a href="https://bccibharuch.in"><img src="assets/work-bcci.svg" width="410" alt="BCCI membership portal (private repo): OTP sign-in, approvals, QR credentials and event ticketing. Built during my D-Tech internship."></a>
+<img src="assets/work-societyos.svg" width="410" alt="SocietyOS (private repo): gate access for housing societies, with PIN/QR passes, guard console and signed MQTT gate commands.">
 </p>
 
 I also have [merged PRs in Bindu](https://github.com/GetBindu/Bindu/pulls?q=is%3Apr+author%3Aunderratedgitter+is%3Amerged).
