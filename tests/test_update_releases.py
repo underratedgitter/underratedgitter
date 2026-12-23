@@ -1,4 +1,7 @@
+import io
+import json
 import sys
+import urllib.error
 from pathlib import Path
 
 import pytest
@@ -60,3 +63,45 @@ def test_never_asks_for_releases_of_the_private_repo():
     asked = []
     ur.update(README, asked.append)
     assert asked == ["underratedgitter/Aegis", "underratedgitter/Mailroom-"]
+
+
+API = "https://api.github.com/repos/o/a"
+LATEST = {"tag_name": "v9", "html_url": "https://github.com/o/a/releases/tag/v9", "published_at": "2026-12-08T07:54:19Z"}
+
+
+def serve(monkeypatch, repo):
+    """Answer as GitHub does for a token that can read o/a. `repo` is its repository record, or an HTTP error code."""
+    asked = []
+
+    def urlopen(request, timeout):
+        asked.append(request.full_url)
+        body = {API: repo, f"{API}/releases/latest": LATEST}[request.full_url]
+        if isinstance(body, int):
+            raise urllib.error.HTTPError(request.full_url, body, "error", {}, None)
+        return io.BytesIO(json.dumps(body).encode())
+
+    monkeypatch.setattr(ur.urllib.request, "urlopen", urlopen)
+    return asked
+
+
+def test_public_repo_release_is_fetched(monkeypatch):
+    serve(monkeypatch, {"visibility": "public"})
+    assert ur.fetch_latest("o/a", "token") == {"tag": "v9", "url": LATEST["html_url"], "date": LATEST["published_at"]}
+
+
+@pytest.mark.parametrize("repo", [{"visibility": "private"}, {"visibility": "internal"}, 404])
+def test_repo_that_is_not_public_is_left_out(monkeypatch, repo):
+    asked = serve(monkeypatch, repo)
+    assert ur.fetch_latest("o/a", "token") is None
+    assert asked == [API]
+
+
+@pytest.mark.parametrize("repo", [{}, {"visibility": None}, 403, 500])
+def test_unknown_visibility_stops_the_run_and_leaves_the_readme_alone(monkeypatch, tmp_path, repo):
+    asked = serve(monkeypatch, repo)
+    path = tmp_path / "README.md"
+    path.write_text(README)
+    with pytest.raises((ValueError, urllib.error.HTTPError)):
+        ur.main(path, lambda _: ur.fetch_latest("o/a", "token"))
+    assert path.read_text() == README
+    assert asked == [API]

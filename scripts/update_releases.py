@@ -1,6 +1,7 @@
 """Rewrite the "Latest releases" section of README.md from each repository's newest GitHub release.
 
-Standard library only. Set GITHUB_TOKEN to avoid the unauthenticated rate limit.
+Standard library only. Set GITHUB_TOKEN to avoid the unauthenticated rate limit,
+which GitHub's shared runners can exhaust.
 """
 
 from __future__ import annotations
@@ -25,22 +26,41 @@ Release = dict[str, str]
 Fetch = Callable[[str], Release | None]
 
 
-def fetch_latest(repo: str, token: str | None = None) -> Release | None:
-    """The repo's latest published release, or None if it has none (HTTP 404)."""
+def get_json(path: str, token: str | None) -> dict[str, object] | None:
+    """The API's answer for a repository path, or None if it is not found (HTTP 404)."""
     request = urllib.request.Request(
-        f"https://api.github.com/repos/{repo}/releases/latest",
+        f"https://api.github.com/repos/{path}",
         headers={"Accept": "application/vnd.github+json", "User-Agent": "profile-readme-updater"},
     )
     if token:
         request.add_header("Authorization", f"Bearer {token}")
     try:
         with urllib.request.urlopen(request, timeout=20) as response:
-            data = json.load(response)
+            data: dict[str, object] = json.load(response)
+            return data
     except urllib.error.HTTPError as error:
         if error.code == 404:
             return None
         raise
-    return {"tag": data["tag_name"], "url": data["html_url"], "date": data["published_at"]}
+
+
+def fetch_latest(repo: str, token: str | None = None) -> Release | None:
+    """The repo's latest published release, or None if it has none or is not public.
+
+    The token may be able to read private repositories and the README is public, so visibility is checked first.
+    """
+    details = get_json(repo, token)
+    if details is None:
+        return None
+    visibility = details.get("visibility")
+    if not visibility:
+        raise ValueError(f"GitHub did not say whether {repo} is public")
+    if visibility != "public":
+        return None
+    data = get_json(f"{repo}/releases/latest", token)
+    if data is None:
+        return None
+    return {"tag": str(data["tag_name"]), "url": str(data["html_url"]), "date": str(data["published_at"])}
 
 
 def render(releases: list[tuple[str, Release]]) -> str:
