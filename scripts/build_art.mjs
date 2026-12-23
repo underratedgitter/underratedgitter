@@ -268,7 +268,7 @@ function tests(t, mobile) {
     out += '<path fill="' + t.accent + '" d="M' + x0 + " " + (y - 5) + "H" + (end - 4) + "a4 4 0 0 1 4 4v2a4 4 0 0 1 -4 4H" + x0 + 'Z"/>';
     out += text(shown, end + 12, y + 5, { font: "mono", size: 14, fill: t.ink });
   });
-  out += line(x0, top - 16, x0, top + step * 2 + 16, t.rule);
+  if (!mobile) out += line(x0, top - 16, x0, top + step * 2 + 16, t.rule);
   return svg(w, h, "Automated tests gating CI", out);
 }
 
