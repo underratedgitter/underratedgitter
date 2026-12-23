@@ -250,7 +250,7 @@ function work({ title, note, draw, body }, t) {
 }
 
 // ---- proof ----
-const TESTS = { date: "23 Dec 2026", rows: [["Aegis", 1362, "1,362"], ["BCCI portal", 675, "675+"], ["Mailroom", 367, "367"]] };
+const TESTS = { date: "23 Dec 2026", rows: [["Aegis", 2018, "2,018"], ["BCCI portal", 675, "675+"], ["Mailroom", 374, "374"]] };
 
 function tests(t, mobile) {
   const [w, left, top] = mobile ? [390, 28, 128] : [880, 32, 102];
