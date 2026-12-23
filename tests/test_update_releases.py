@@ -54,3 +54,9 @@ def test_main_rewrites_the_file_then_reports_no_change(tmp_path, capsys):
     assert "updated" in capsys.readouterr().out
     assert ur.main(path, fetch) == 0
     assert "already up to date" in capsys.readouterr().out
+
+
+def test_never_asks_for_releases_of_the_private_repo():
+    asked = []
+    ur.update(README, asked.append)
+    assert asked == ["underratedgitter/Aegis", "underratedgitter/Mailroom-"]

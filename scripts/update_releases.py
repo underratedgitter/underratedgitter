@@ -18,7 +18,6 @@ from pathlib import Path
 REPOS = [
     ("Aegis", "underratedgitter/Aegis"),
     ("Mailroom", "underratedgitter/Mailroom-"),
-    ("SocietyOS", "underratedgitter/SocietyOS"),
 ]
 START, END = "<!-- RELEASES:START -->", "<!-- RELEASES:END -->"
 
