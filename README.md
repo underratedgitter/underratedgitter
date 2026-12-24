@@ -1,82 +1,62 @@
-<p>
-  <a href="https://thepatelsuraj.dev"><picture><source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="assets/hero-mobile-dark.svg"><source media="(max-width: 600px)" srcset="assets/hero-mobile.svg"><source media="(prefers-color-scheme: dark)" srcset="assets/hero-dark.svg"><img src="assets/hero.svg" width="100%" alt="Suraj Patel. DevOps, cloud and site reliability. I like my deploys gated, backed up and boring."></picture></a>
-</p>
+<p align="center"><a href="https://thepatelsuraj.dev"><img src="assets/banner.svg" width="100%" alt="Suraj Patel"></a></p>
 
-<p>
-  <a href="https://thepatelsuraj.dev"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/button-portfolio-dark.svg"><img src="assets/button-portfolio-light.svg" alt="Portfolio"></picture></a>&nbsp;
-  <a href="https://thepatelsuraj.dev/Suraj_Patel_Resume.pdf"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/button-resume-dark.svg"><img src="assets/button-resume-light.svg" alt="Résumé"></picture></a>
-</p>
+<h1 align="center">Hi 👋, I'm Suraj</h1>
 
-Final-year CSE student in Bharuch, India, and IAM Intern at North Star Identity. Open to **DevOps, cloud and SRE roles**.
+<h3 align="center">DevOps · Cloud · Site Reliability</h3>
 
-Before that, as an intern at D-Tech Solution Integrators, I ran the servers, deploys and backups for [D-Tech](https://www.dtechindia.com) and [BCCI Bharuch](https://bccibharuch.in). I build the tooling I would want on call.
+<p align="center"><img src="https://readme-typing-svg.demolab.com?font=JetBrains+Mono&weight=600&size=20&pause=1200&color=3B82F6&center=true&vCenter=true&width=600&height=40&lines=%3E+gated+deploys;%3E+tested+backups;%3E+boring+on+purpose" alt="Gated deploys, tested backups, boring on purpose"></p>
 
-[LinkedIn](https://linkedin.com/in/thepatelsuraj) &nbsp;&nbsp; [Email](mailto:23se02cs076@gmail.com) &nbsp;&nbsp; [X](https://x.com/thepatelsuraj)
+<h2 align="center">🚀 About me</h2>
 
-## What I do
+<img align="right" src="assets/about-art.png" width="36%" alt="Grey pixel-art illustration">
 
-<p>
-  <picture><source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="assets/capabilities-mobile-dark.svg"><source media="(max-width: 600px)" srcset="assets/capabilities-mobile.svg"><source media="(prefers-color-scheme: dark)" srcset="assets/capabilities-dark.svg"><img src="assets/capabilities.svg" width="100%" alt="Production infra and deploys: ran two production systems at D-Tech, with health-checked rollouts that roll back on their own when a check fails. Docker, Nginx, Linux, GitHub Actions; also AWS, Terraform, Kubernetes. Observability and incident response: built Aegis, with one incident per root cause, a fix that waits for a named approver, then a second look at the signal. Prometheus, Grafana, Loki. Identity and access: IAM Intern at North Star Identity; in Aegis, single sign-on maps a team’s OIDC groups onto four roles. Learning Okta, Saviynt, PingOne, Entra ID. AI inference: Aegis can investigate with a local Ollama model, and does the whole job with no model at all. Learning vLLM, KServe, Triton."></picture>
-</p>
+I'm a final-year CSE student in Bharuch, India, and an IAM Intern at North Star Identity.
 
-I write Python, TypeScript and Rust, and work with PostgreSQL and Redis.
+At D-Tech Solution Integrators I ran servers, deploys and backups. I'm open to **DevOps, cloud and SRE roles**.
 
-## Selected work
+Currently learning **Kubernetes, vLLM and identity tooling**.
 
-<p>
-<a href="https://github.com/underratedgitter/Aegis"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/work-aegis-dark.svg"><img src="assets/work-aegis.svg" width="410" alt="Aegis: an SRE copilot that folds a burst of alerts into one incident and proposes a fix. Nothing runs until a named person approves it."></picture></a>
-<a href="https://github.com/underratedgitter/Mailroom-"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/work-mailroom-dark.svg"><img src="assets/work-mailroom.svg" width="410" alt="Mailroom: newsletters from your own mailbox over your own SMTP. Interrupted sends resume where they stopped, with no tracking pixels."></picture></a>
-<a href="https://bccibharuch.in"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/work-bcci-dark.svg"><img src="assets/work-bcci.svg" width="410" alt="BCCI membership portal (private repo): OTP sign-in, approvals, renewals, QR credentials and event tickets. Built at D-Tech."></picture></a>
-<a href="#societyos-notes"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/work-societyos-dark.svg"><img src="assets/work-societyos.svg" width="410" alt="SocietyOS (private repo): gate access for housing societies. Every pass is verified on the server, spent once and written to an append-only log."></picture></a>
-</p>
+<br clear="right">
+
+<p align="center"><img src="assets/terminal.svg" width="360" alt="Terminal showing a healthy deploy"></p>
+
+<h2 align="center">📌 Projects</h2>
+
+- [**Aegis**](https://github.com/underratedgitter/Aegis): an SRE copilot that turns a burst of alerts into one incident. No fix runs without approval.
+- [**Mailroom**](https://github.com/underratedgitter/Mailroom-): newsletters from your own mailbox, with no tracking pixels.
+- [**BCCI Bharuch**](https://bccibharuch.in): a membership portal I built and ran at D-Tech.
+- **SocietyOS**: gate access for housing societies (private).
+- [**terraform-aws-ecs-platform**](https://github.com/underratedgitter/terraform-aws-ecs-platform): Terraform for a containerised service on AWS, tested in CI with no credentials.
+- [**secure-pipeline-lab**](https://github.com/underratedgitter/secure-pipeline-lab): a Flask app with planted security flaws and a CI policy gate that blocks them.
 
 Aegis is source-available: free to evaluate, with a commercial licence for production. Mailroom is open source under the MIT licence.
 
-Two of these repos are private, so here is how they run.
+<h2 align="center">💻 Tech stack</h2>
 
-<details>
-<summary><b>BCCI membership portal</b>: operational notes</summary>
+<p align="center"><img src="https://skillicons.dev/icons?i=html,css,js,ts,py,rust,postgres,redis,git,github,docker,kubernetes,terraform,aws,nginx,linux,githubactions,prometheus,grafana,vscode&perline=10" alt="HTML, CSS, JavaScript, TypeScript, Python, Rust, PostgreSQL, Redis, Git, GitHub, Docker, Kubernetes, Terraform, AWS, Nginx, Linux, GitHub Actions, Prometheus, Grafana, VS Code"></p>
 
-- **Hosting:** runs on Vercel or Docker, with Redis or Postgres behind it.
-- **Deploys:** more than 675 automated tests gate CI. Rollouts are health-checked and roll back automatically on failure.
-- **Backups:** nightly, AES-256 encrypted and off-site, with a scripted restore.
-- **Security:** hash-based CSP, `HttpOnly` and `SameSite=Strict` sessions, rate limiting, file-signature checks on uploads, and signed URLs that expire.
+<h2 align="center">📊 GitHub activity</h2>
 
-</details>
+<p align="center"><img src="https://streak-stats.demolab.com?user=underratedgitter&disable_animations=true&background=0D1117&border=30363D&stroke=30363D&ring=3B82F6&fire=3B82F6&currStreakNum=E6EDF3&sideNums=E6EDF3&currStreakLabel=58A6FF&sideLabels=C9D1D9&dates=8B949E" height="170" alt="GitHub contribution streak"></p>
 
-<details id="societyos-notes">
-<summary><b>SocietyOS</b>: operational notes</summary>
+<p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/underratedgitter/underratedgitter/output/pacman-contribution-graph-dark.svg"><img src="https://raw.githubusercontent.com/underratedgitter/underratedgitter/output/pacman-contribution-graph.svg" width="100%" alt="Pac-Man eating my contribution graph"></picture></p>
 
-- **Passes:** each PIN or QR is HMAC-hashed at rest and shown once. A single conditional `UPDATE` spends it, so two scans at the same moment cannot both get in.
-- **Gate commands:** sent over MQTT, HMAC-signed, tied to a nonce and expired after 30 seconds.
-- **Running it:** containers behind Nginx, with Prometheus, Grafana, Alertmanager and an ops runbook.
-- **CI:** tests run against real Postgres, Redis and Mosquitto. The release workflow pushes images with SBOMs to GHCR.
-
-</details>
-
-### More public work
-
-- [terraform-aws-ecs-platform](https://github.com/underratedgitter/terraform-aws-ecs-platform): Terraform for a containerised service on AWS. CI tests every module against a mocked AWS provider, with no credentials.
-- [secure-pipeline-lab](https://github.com/underratedgitter/secure-pipeline-lab): a Flask app with three planted security flaws. Its policy gate blocked [this pull request](https://github.com/underratedgitter/secure-pipeline-lab/pull/3) until all three were fixed.
-
-## Proof
-
-<p>
-  <picture><source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="assets/tests-mobile-dark.svg"><source media="(max-width: 600px)" srcset="assets/tests-mobile.svg"><source media="(prefers-color-scheme: dark)" srcset="assets/tests-dark.svg"><img src="assets/tests.svg" width="100%" alt="Automated tests gating CI, as of 23 Dec 2026: Aegis 2,018, BCCI portal 675+, Mailroom 374."></picture>
-</p>
-
-Merged upstream in [Bindu](https://github.com/GetBindu/Bindu):
-
-| Pull request | Change | Merged |
-| --- | --- | --- |
-| [#272](https://github.com/GetBindu/Bindu/pull/272) | Replace broad exception catches with specific types | 26 Feb 2026 |
-| [#255](https://github.com/GetBindu/Bindu/pull/255) | Add the API key prerequisite to the Hindi README | 25 Feb 2026 |
-
-### Latest releases
+<h2 align="center">📦 Latest releases</h2>
 
 <!-- RELEASES:START -->
 - **Aegis** [v2.3.0](https://github.com/underratedgitter/Aegis/releases/tag/v2.3.0) · 8 Dec 2026
 - **Mailroom** [v2.1.0](https://github.com/underratedgitter/Mailroom-/releases/tag/v2.1.0) · 29 Nov 2026
 <!-- RELEASES:END -->
 
-<sub>Refreshed weekly by a GitHub Action.</sub>
+<h2 align="center">🤝 Connect</h2>
+
+<p align="center">
+  <a href="https://linkedin.com/in/thepatelsuraj"><img src="https://skillicons.dev/icons?i=linkedin" height="45" alt="LinkedIn"></a>&nbsp;&nbsp;
+  <a href="mailto:23se02cs076@gmail.com"><img src="https://skillicons.dev/icons?i=gmail" height="45" alt="Email"></a>&nbsp;&nbsp;
+  <a href="https://x.com/thepatelsuraj"><img src="https://skillicons.dev/icons?i=twitter" height="45" alt="X"></a>
+</p>
+
+<p align="center">
+  <a href="https://thepatelsuraj.dev">Portfolio</a> ·
+  <a href="https://thepatelsuraj.dev/Suraj_Patel_Resume.pdf">Résumé</a>
+</p>
